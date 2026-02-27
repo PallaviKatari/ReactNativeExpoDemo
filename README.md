@@ -1,50 +1,112 @@
-# Welcome to your Expo app 👋
+MyLoginDemo
+A simple React Native Expo demo project with a logo and login screen, based on the Expo tabs template.
+Folder Structure
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+npx create-expo-app MyLoginDemo
+cd MyLoginDemo
+npm start
 
-## Get started
+MyLoginDemo/
+├─ app/
+│  ├─ tabs/
+│  │  └─ index.tsx       # Main entry screen of the tabs template (replaced with LoginScreen)
+│  └─ ...                # Other app router folders/screens if present
+├─ assets/               # Images, fonts, and static assets
+├─ node_modules/         # Installed npm dependencies
+├─ app.json              # Expo configuration
+├─ package.json          # Project dependencies and scripts
+└─ tsconfig.json         # TypeScript configuration
 
-1. Install dependencies
+Explanation:
 
-   ```bash
-   npm install
-   ```
+app/ – Main folder for screens and routes in Expo’s new App Router system. Each folder inside corresponds to a route.
+tabs/ – By default, the tabs template creates a bottom tab navigator. index.tsx is the main screen for the first tab.
+assets/ – Store static files like images or fonts.
+app.json – Configures your Expo app (name, slug, entry point, platforms).
+package.json – Lists dependencies and npm scripts.
+tsconfig.json – TypeScript configuration for type checking.
 
-2. Start the app
+Steps to Replace the Tab Screen with a Login Screen
+Open tabs/index.tsx
+This is the default screen in the tabs template.
+Replace its content with the login screen code:
 
-   ```bash
-   npx expo start
-   ```
+import React, { useState } from 'react';
+import { View, TextInput, Button, Image, StyleSheet, Alert } from 'react-native';
 
-In the output, you'll find options to open the app in a
+export default function LoginScreen() {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+  const handleLogin = () => {
+    Alert.alert('Login Info', `Username: ${username}\nPassword: ${password}`);
+  };
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+  return (
+    <View style={styles.container}>
+      <Image
+        source={{ uri: 'https://reactnative.dev/img/tiny_logo.png' }}
+        style={styles.logo}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Username"
+        value={username}
+        onChangeText={setUsername}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Password"
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+      />
+      <Button title="Login" onPress={handleLogin} />
+    </View>
+  );
+}
 
-## Get a fresh project
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+    backgroundColor: '#f2f2f2',
+  },
+  logo: {
+    width: 100,
+    height: 100,
+    marginBottom: 40,
+  },
+  input: {
+    width: '100%',
+    height: 50,
+    borderColor: '#ccc',
+    borderWidth: 1,
+    marginBottom: 20,
+    paddingHorizontal: 15,
+    borderRadius: 10,
+    backgroundColor: '#fff',
+  },
+});
 
-When you're ready, run:
+Save the file.
 
-```bash
-npm run reset-project
-```
+Start the project:
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+npm install        # Install dependencies if not done yet
+npm start          # Start Expo development server
 
-## Learn more
+Open in Expo Go on your mobile device or in the web simulator.
 
-To learn more about developing your project with Expo, look at the following resources:
+You will see the login screen with a logo, username/password inputs, and a login button.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Notes:
 
-## Join the community
+In the original tabs template, tabs/index.tsx is part of a bottom tab navigator. Replacing it with a login screen removes the tab UI, which is fine for a demo.
+If you want to navigate to the tab navigator after login, you can wrap the login screen in a stack navigator and push to the tabs screen upon successful login.
 
-Join our community of developers creating universal apps.
+You can replace the logo URL with your own asset in assets/ if needed:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+<Image source={require('../../assets/logo.png')} style={styles.logo} />
